@@ -1,57 +1,50 @@
-// src/pages/Summary.jsx
-import { useEffect, useState } from "react";
-import api from "../api";
-import SummaryChart from "../components/SummaryChart"; // your chart
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import Navbar from '../components/Navbar';
 
-export default function Summary() {
-  const [chartData, setChartData] = useState(null);
-  const [error, setError] = useState("");
+const Summary = () => {
+  const [chartData, setChartData] = useState([]);
 
   useEffect(() => {
-    let isMounted = true;
-
-    async function fetchChart() {
+    const fetchData = async () => {
+      const token = localStorage.getItem('token');
       try {
-        const res = await api.get("/api/summary-chart");
-        if (isMounted) setChartData(res.data);
-      } catch (err) {
-        console.error("Error loading summary chart:", err);
-        if (isMounted) setError("Failed to load chart. Please try logging in again.");
+        const response = await axios.get('https://localhost:3000/chart-data-1', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        setChartData(response.data);
+      } catch (error) {
+        console.error('Error fetching chart data', error);
       }
-    }
-
-    fetchChart();
-    return () => {
-      isMounted = false;
     };
+    fetchData();
   }, []);
 
   return (
-    <section className="card">
-      <h1 className="page-title">Summary</h1>
-      <p className="page-subtitle">
-        This page summarizes why perovskite–silicon tandem solar panels are an important clean-energy
-        innovation. The chart below compares the module efficiency of a conventional silicon panel
-        against the Oxford PV tandem panel using dynamic backend data.
-      </p>
-
-      {error && <p className="error-text">{error}</p>}
-      {!chartData && !error && <p>Loading chart…</p>}
-
-      {chartData && (
-        <div className="chart-section">
-          <h2 className="chart-title">{chartData.title}</h2>
-          <SummaryChart chart={chartData} />
-          <p className="chart-caption">
-            The tandem panel reaches roughly <strong>24.5%</strong> efficiency compared with around{" "}
-            <strong>20%</strong> for a typical silicon module. This means more clean electricity from
-            the same roof or land area.
-          </p>
-          <p className="helper-text">
-            Source: {chartData.source}
-          </p>
+    <div className="page-container">
+      <Navbar />
+      <div className="content">
+        <h1>Global Clean Energy Investment Growth</h1>
+        <div className="chart-container">
+          <ResponsiveContainer width="100%" height={400}>
+            <BarChart data={chartData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="year" />
+              <YAxis />
+              <Tooltip />
+              <Legend />
+              <Bar dataKey="investment" fill="#8884d8" name="Investment (Billions USD)" />
+            </BarChart>
+          </ResponsiveContainer>
         </div>
-      )}
-    </section>
+        <p className="chart-description">
+          This chart illustrates the projected growth in global clean energy investment from 2020 to 2025.
+          The data highlights a steady increase, surpassing $2 trillion by 2025, driven by policy support and cost reductions in renewable technologies.
+        </p>
+      </div>
+    </div>
   );
-}
+};
+
+export default Summary;

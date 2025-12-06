@@ -1,52 +1,51 @@
-// src/App.jsx
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import Navbar from "./components/NavBar";
-import Login from "./pages/Login";
-import Dashboard from "./pages/Dashboard";
-import Summary from "./pages/Summary";
-import Reports from "./pages/Reports";
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import Login from './pages/Login';
+import Dashboard from './pages/Dashboard';
+import Summary from './pages/Summary';
+import Reports from './pages/Reports';
 
-function RequireAuth({ children }) {
-  const token = localStorage.getItem("token");
+const ProtectedRoute = ({ children }) => {
+  const token = localStorage.getItem('token');
   if (!token) {
     return <Navigate to="/login" replace />;
   }
   return children;
-}
+};
 
-export default function App() {
+function App() {
   return (
-    <BrowserRouter>
-      <Navbar />
+    <Router>
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route
           path="/dashboard"
           element={
-            <RequireAuth>
+            <ProtectedRoute>
               <Dashboard />
-            </RequireAuth>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/summary"
           element={
-            <RequireAuth>
+            <ProtectedRoute>
               <Summary />
-            </RequireAuth>
+            </ProtectedRoute>
           }
         />
         <Route
           path="/reports"
           element={
-            <RequireAuth>
+            <ProtectedRoute>
               <Reports />
-            </RequireAuth>
+            </ProtectedRoute>
           }
         />
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
-        <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/" element={<Navigate to="/login" replace />} />
       </Routes>
-    </BrowserRouter>
+    </Router>
   );
 }
+
+export default App;

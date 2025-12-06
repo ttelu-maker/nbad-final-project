@@ -1,56 +1,50 @@
-// src/pages/Reports.jsx
-import { useEffect, useState } from "react";
-import api from "../api";
-import ReportsChart from "../components/ReportsChart";
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import Navbar from '../components/Navbar';
 
-export default function Reports() {
-  const [chart, setChart] = useState(null);
-  const [error, setError] = useState("");
+const Reports = () => {
+  const [chartData, setChartData] = useState([]);
 
   useEffect(() => {
-    let active = true;
-
-    async function fetchChart() {
+    const fetchData = async () => {
+      const token = localStorage.getItem('token');
       try {
-        const res = await api.get("/api/reports-chart");
-        if (active) setChart(res.data);
-      } catch (err) {
-        console.error("Error loading reports chart:", err);
-        if (active) setError("Failed to load chart. Please try logging in again.");
+        const response = await axios.get('https://localhost:3000/chart-data-2', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        setChartData(response.data);
+      } catch (error) {
+        console.error('Error fetching chart data', error);
       }
-    }
-
-    fetchChart();
-    return () => {
-      active = false;
     };
+    fetchData();
   }, []);
 
   return (
-    <main id="main" style={{ padding: "2rem" }}>
-      <p>
-        The Reports page looks ahead at future adoption scenarios for tandem
-        solar panel deployment. The chart below visualizes potential scaled
-        production based on industry growth assumptions.
-      </p>
-
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      {!error && !chart && <p>Loading chart...</p>}
-
-      {chart && (
-        <>
-          <h2>{chart.title}</h2>
-          <ReportsChart chart={chart} />
-          <p style={{ marginTop: "1rem" }}>
-            Installed capacity could grow from <strong>50 MW</strong> in 2025
-            to <strong>2000 MW</strong> by 2030. These are illustrative
-            research-based projections showing a possible scale-up path.
-          </p>
-          <p>
-            <strong>Source:</strong> {chart.note}
-          </p>
-        </>
-      )}
-    </main>
+    <div className="page-container">
+      <Navbar />
+      <div className="content">
+        <h1>US Energy Storage Capacity (2025)</h1>
+        <div className="chart-container">
+          <ResponsiveContainer width="100%" height={400}>
+            <LineChart data={chartData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="month" />
+              <YAxis />
+              <Tooltip />
+              <Legend />
+              <Line type="monotone" dataKey="capacity" stroke="#82ca9d" name="Capacity (GW)" />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+        <p className="chart-description">
+          This chart shows the growth of US energy storage capacity throughout 2025.
+          The upward trend reflects the rapid deployment of battery storage systems to support the integration of intermittent renewable energy sources like solar and wind.
+        </p>
+      </div>
+    </div>
   );
-}
+};
+
+export default Reports;

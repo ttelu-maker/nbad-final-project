@@ -1,6 +1,7 @@
-fastapi
-uvicorn
-python-dotenv
-PyJWT
+flask
+flask-cors
+flask-jwt-extended
 mysql-connector-python
-
+bcrypt
+cryptography
+gunicorn

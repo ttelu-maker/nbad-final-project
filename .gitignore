@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+venv/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Build output
+dist/
+build/
+
+# IDEs
+.vscode/
+.idea/
+
+# Logs
+logs/
+*.log
+
+# System
+.DS_Store
+Thumbs.db
+
+# SSL Certs (Optional: usually don't commit these, but for this school project user might want them. 
+# Uncomment below to ignore them if desired)
+# *.pem
+# *.crt
+
+# Documentation / Guides (Local only)
+SETUP_README.md
+DEPLOY_DIGITALOCEAN.md

@@ -1,55 +1,60 @@
-// src/pages/Login.jsx
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import api from "../api";
+import React, { useState } from 'react';
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
-export default function Login() {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+/**
+ * Login Component
+ * Handles user authentication using JWT.
+ * Communicates with the Flask backend to verify credentials.
+ */
+const Login = () => {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  async function handleSubmit(e) {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    setError("");
-
     try {
-      const res = await api.post("/api/login", { username, password });
-      localStorage.setItem("token", res.data.token);
-      navigate("/dashboard");
+      const response = await axios.post('https://localhost:3000/login', {
+        username,
+        password
+      });
+      localStorage.setItem('token', response.data.access_token);
+      navigate('/dashboard');
     } catch (err) {
-      console.error(err);
-      setError("Invalid credentials or server error.");
+      console.error("Login Error:", err);
+      setError('Invalid credentials (check console for details)');
     }
-  }
+  };
 
   return (
-    <main id="main" style={{ padding: "2rem" }}>
-      <h1>Login</h1>
-      <form onSubmit={handleSubmit} style={{ maxWidth: 320 }}>
-        <label>
-          Username (first name)
+    <div className="login-container">
+      <form onSubmit={handleLogin} className="login-form">
+        <h2>Login</h2>
+        {error && <p className="error">{error}</p>}
+        <div className="form-group">
+          <label>Username</label>
           <input
             type="text"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            autoComplete="username"
+            required
           />
-        </label>
-        <br />
-        <label>
-          Password (first name)
+        </div>
+        <div className="form-group">
+          <label>Password</label>
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            autoComplete="current-password"
+            required
           />
-        </label>
-        <br />
-        <button type="submit">Log in</button>
+        </div>
+        <button type="submit">Login</button>
       </form>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-    </main>
+    </div>
   );
-}
+};
+
+export default Login;

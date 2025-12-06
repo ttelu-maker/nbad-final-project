@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:3000", // FastAPI backend
+  baseURL: import.meta.env.VITE_API_URL || "https://localhost:3000", // Flask backend
 });
 
 // Attach JWT token from localStorage to every request
