@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import Navbar from '../components/Navbar';
+import Navbar from '../components/NavBar';
 
 const Dashboard = () => {
   const [summaryData, setSummaryData] = useState({ summary: '', source: '' });
