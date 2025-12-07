@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from '../api';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import Navbar from '../components/NavBar';
 
@@ -8,11 +8,8 @@ const Summary = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const token = localStorage.getItem('token');
       try {
-        const response = await axios.get('https://localhost:3000/chart-data-1', {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        const response = await api.get('/chart-data-1');
         setChartData(response.data);
       } catch (error) {
         console.error('Error fetching chart data', error);

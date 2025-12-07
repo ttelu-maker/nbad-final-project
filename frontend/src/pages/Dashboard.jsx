@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from '../api';
 import Navbar from '../components/NavBar';
 
 const Dashboard = () => {
@@ -7,11 +7,8 @@ const Dashboard = () => {
 
   useEffect(() => {
     const fetchSummary = async () => {
-      const token = localStorage.getItem('token');
       try {
-        const response = await axios.get('https://localhost:3000/summary', {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        const response = await api.get('/summary');
         setSummaryData(response.data);
       } catch (error) {
         console.error('Error fetching summary', error);
