@@ -73,3 +73,4 @@ The data and summary content for this dashboard were derived from the following 
 * **International Energy Agency (IEA)**. *World Energy Investment 2024*.
   * URL: [https://www.iea.org/reports/world-energy-investment-2024](https://www.iea.org/reports/world-energy-investment-2024)
   * *Usage*: Summary text on Dashboard and data trends for the "Global Clean Energy Investment" chart.
+Project maintained by Tejaswini
